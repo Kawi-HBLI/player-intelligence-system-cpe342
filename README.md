@@ -61,8 +61,8 @@ python run.py assemble
 
 - CatBoost บน CPU สร้างต้นไม้ต่างกันเล็กน้อยเมื่อจำนวน thread ไม่เท่ากัน ถ้าต้องการผลตรงกับไฟล์ที่ส่งจริงให้ใช้จำนวน thread ตามข้างบน
 - งาน 4 ไม่ต้องเทรนใหม่ คำทำนายที่ผสม conv4p 0.4 กับ DINOv2 0.6 แล้วเก็บไว้ใน `Task4/final/` คำสั่งสร้างใหม่จาก logits และคำสั่งเทรนทุก run อยู่ใน [Task4/README.md](Task4/README.md)
-- `Task1/train.py` เทรน 10 fold ซ้ำ 10 seed ใช้ราว 15 นาที `Task2/train.py` เทรน 3 fold ซ้ำ 3 seed ใช้ราว 30 นาที (24 thread) `Task3/train.py` ใช้ราว 23 นาที (CV 17 นาที กับ refit 6 นาที) งานอื่นใช้ไม่กี่นาที
-- งาน 3 อ่านข้อมูลจาก `../cpe342-kaggle-main` เท่านั้น ไม่รับ `--data-root`
+- `Task1/train.py` เทรน 10 fold ซ้ำ 10 seed ใช้ราว 15 นาที `Task2/train.py` เทรน 3 fold ซ้ำ 3 seed ใช้ราว 30 นาที (24 thread) `Task3/train.py` ใช้ราว 13 ถึง 23 นาทีแล้วแต่เครื่อง (CV 10 ถึง 17 นาที refit 3 ถึง 6 นาที ที่ 12 thread) งานอื่นใช้ไม่กี่นาที
+- โมเดล V9a ของงาน 3 อ่านข้อมูลจาก `../cpe342-kaggle-main` เท่านั้น ไม่รับ `--data-root` ส่วน `Task3/train.py --baseline` ส่งต่อให้ `run.py` จึงรับได้
 
 ## เทสต์
 

@@ -1,6 +1,8 @@
 """Task3/train.py runs the final V9a pipeline (CV, refit, copy to outputs/main); --baseline keeps the old run."""
 import importlib.util
+import io
 import sys
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,10 +64,19 @@ class Task3EntryTest(unittest.TestCase):
                     self.entry.REFIT_OUTPUT.parent.mkdir(parents=True)
                     self.entry.REFIT_OUTPUT.write_text('player_id,prediction\na,1.5\n')
 
-            with mock.patch.object(self.entry.subprocess, 'run', side_effect=fake_run) as sub:
+            out = io.StringIO()
+            with mock.patch.object(self.entry.subprocess, 'run', side_effect=fake_run) as sub, redirect_stdout(out):
                 self.entry.main([])
             self.assertEqual(sub.call_count, 2)
             self.assertEqual(self.entry.SUBMISSION_INPUT.read_text(), 'player_id,prediction\na,1.5\n')
+            self.assertIn('git checkout -- experiments/task3/model/v9_impute/v9_impute_results.md '
+                          'experiments/task3/model/refit/refit_v9a_results.md experiments/task3/LOG.md', out.getvalue())
+
+    def test_rewritten_files_follow_the_steps_that_ran(self):
+        e = self.entry
+        self.assertEqual(e.rewritten_files(skip_cv=False), [e.CV_RESULTS, e.REFIT_RESULTS, e.LOG])
+        self.assertEqual(e.rewritten_files(skip_cv=True), [e.REFIT_RESULTS, e.LOG])
+        self.assertTrue(all(p.is_file() for p in e.rewritten_files(skip_cv=False)))
 
 
 if __name__ == '__main__':

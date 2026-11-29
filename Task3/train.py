@@ -3,12 +3,14 @@
 Run from the repository root:  python Task3/train.py --threads 12
 
 The V9a code and its experiment history live in experiments/task3/ (see LOG.md). This script runs it:
-  1. experiments/task3/model/v9_impute/v9_impute.py: 3-fold CV of V8, V9a and V9b, about 17 min. It writes the
+  1. experiments/task3/model/v9_impute/v9_impute.py: 3-fold CV of V8, V9a and V9b, 10-17 min. It writes the
      CV outputs that step 2 checks against to outputs/experiments/task3_v9a/.
-  2. experiments/task3/model/refit/refit.py --variant v9a: V9a trained on the full train, 3 seeds, about 6 min.
+  2. experiments/task3/model/refit/refit.py --variant v9a: V9a trained on the full train, 3 seeds, 3-6 min.
      It writes outputs/experiments/task3_v9a_refit/task3_predictions.csv only if all of its checks pass.
   3. Copy that file to outputs/main/task3_predictions.csv, where `python run.py assemble` reads it.
-Steps 1 and 2 also refresh their results files and their rows in experiments/task3/LOG.md.
+Steps 1 and 2 also rewrite their results files and their rows in experiments/task3/LOG.md, and the CV can differ
+by up to 0.0001 per fold on another machine. At the end the script prints the git checkout command that restores
+those files, so drifted numbers are not committed by accident.
 
 --threads 12 (the default) reproduces the submitted predictions: CatBoost builds slightly different trees
 with another thread count, and step 1 stops if V8 does not reproduce v8.json.
@@ -32,6 +34,14 @@ REFIT_SCRIPT = MODEL / 'refit' / 'refit.py'
 CV_OUTPUT = ROOT / 'outputs' / 'experiments' / 'task3_v9a'
 REFIT_OUTPUT = ROOT / 'outputs' / 'experiments' / 'task3_v9a_refit' / 'task3_predictions.csv'
 SUBMISSION_INPUT = ROOT / 'outputs' / 'main' / 'task3_predictions.csv'
+CV_RESULTS = MODEL / 'v9_impute' / 'v9_impute_results.md'
+REFIT_RESULTS = MODEL / 'refit' / 'refit_v9a_results.md'
+LOG = ROOT / 'experiments' / 'task3' / 'LOG.md'
+
+
+def rewritten_files(skip_cv):
+    """Tracked files the steps rewrite: their results tables and their rows in LOG.md."""
+    return ([] if skip_cv else [CV_RESULTS]) + [REFIT_RESULTS, LOG]
 
 
 def v9a_commands(threads, skip_cv):
@@ -61,6 +71,9 @@ def main(argv=None):
     SUBMISSION_INPUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(REFIT_OUTPUT, SUBMISSION_INPUT)
     print(f'Copied {REFIT_OUTPUT} to {SUBMISSION_INPUT}')
+    files = ' '.join(p.relative_to(ROOT).as_posix() for p in rewritten_files(args.skip_cv))
+    print('\nThis run rewrote tracked results files, and the CV can differ by up to 0.0001 per fold on another '
+          f'machine. Unless you mean to record new results, restore them before committing:\n  git checkout -- {files}')
 
 
 if __name__ == '__main__':

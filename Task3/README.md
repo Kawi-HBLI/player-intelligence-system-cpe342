@@ -20,9 +20,9 @@
 python Task3/train.py --threads 12
 ```
 
-`train.py` รันสองสคริปต์ใน `experiments/task3/model/` ต่อกัน คือ `v9_impute/v9_impute.py` (CV 3 fold ราว 17 นาที) แล้ว `refit/refit.py --variant v9a` (เทรนบน train ทั้งหมดราว 6 นาที) จากนั้นคัดลอกคำทำนายจาก `outputs/experiments/task3_v9a_refit/task3_predictions.csv` ไปที่ `outputs/main/` ให้ `python run.py assemble` ใช้ต่อ ถ้าเคยรัน CV แล้ว ใส่ `--skip-cv` เพื่อรันแค่ refit ได้ ใช้ 12 thread ถึงจะได้ผลตรงกับไฟล์ที่ส่ง
+`train.py` รันสองสคริปต์ใน `experiments/task3/model/` ต่อกัน คือ `v9_impute/v9_impute.py` (CV 3 fold ราว 10 ถึง 17 นาที) แล้ว `refit/refit.py --variant v9a` (เทรนบน train ทั้งหมดราว 3 ถึง 6 นาที) จากนั้นคัดลอกคำทำนายจาก `outputs/experiments/task3_v9a_refit/task3_predictions.csv` ไปที่ `outputs/main/` ให้ `python run.py assemble` ใช้ต่อ ถ้าเคยรัน CV แล้ว ใส่ `--skip-cv` เพื่อรันแค่ refit ได้ ใช้ 12 thread ถึงจะได้ผลตรงกับไฟล์ที่ส่ง
 
-สองสคริปต์นี้เขียนผลทับ `v9_impute_results.md`, `refit_v9a_results.md` และแถวของตัวเองใน `experiments/task3/LOG.md` ถ้าผลเหมือนเดิมให้ `git checkout` ไฟล์เหล่านี้คืน
+สองสคริปต์นี้เขียนผลทับ `v9_impute_results.md`, `refit_v9a_results.md` และแถวของตัวเองใน `experiments/task3/LOG.md` และ CV อาจต่างจากที่บันทึกไว้ได้ถึง 0.0001 ต่อ fold เมื่อรันบนเครื่องอื่น ตอนจบ `train.py` จะพิมพ์คำสั่ง `git checkout` ของไฟล์ที่ถูกเขียนทับให้ ถ้าไม่ได้ตั้งใจบันทึกผลใหม่ให้รันคำสั่งนั้นก่อน commit
 
 ## ผลในเครื่อง
 
