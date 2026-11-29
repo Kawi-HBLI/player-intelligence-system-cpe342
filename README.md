@@ -74,5 +74,5 @@ python -m unittest discover -s tests
 
 - TA ตอบไว้เมื่อ 15 พ.ย. ว่าให้ถือ test เป็นข้อมูลที่ไม่เคยเห็น ทุกงานทำ EDA และเลือกโมเดลจาก train อย่างเดียว ไม่ใช้สถิติของ test และไม่ทำ pseudo-label ส่วน test-time augmentation ทำได้
 - งาน 5 มีแต่ `test.csv` จึง fit บนไฟล์นั้นตามโจทย์ โดยไม่ใช้ลำดับแถวหรือเลข `player_id`
-- งาน 4 ใช้ weight ImageNet-1k ที่มากับ torchvision เท่านั้น
+- งาน 4 ใช้โมเดล pretrained ตามที่กติกาอนุญาตเฉพาะงานนี้ CNN ใช้ weight ImageNet-1k ที่มากับ torchvision ส่วน DINOv2 ViT-B/14 โหลดผ่าน `torch.hub` (`facebookresearch/dinov2`, license Apache 2.0) รายละเอียดอยู่ใน [Task4/README.md](Task4/README.md)
 - ไฟล์ส่งจับคู่แต่ละงานกับ id ของ `sample_submission.csv` ตามลำดับแถวของ `test.csv` ของงานนั้น ยกเว้นงาน 4 ที่ `test.csv` ชุดแก้ไข (12 พ.ย.) ระบุ id ของทุกภาพไว้ คำตอบงาน 4 ส่งเป็นเลข 0-4 (7-11k=0, fiveN=1, freefried=2, pube=3, roblock=4)
